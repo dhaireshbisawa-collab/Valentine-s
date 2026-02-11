@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Simran 💜</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #ffd6f6, #ffeefc);
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 60px;
+  font-size: 28px;
+}
+
+.sun {
+  font-size: 50px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yesBtn {
+  background-color: purple;
+  color: white;
+}
+
+#noBtn {
+  background-color: #ff4d6d;
+  color: white;
+  position: absolute;
+}
+
+#voiceSection {
+  display: none;
+  margin-top: 40px;
+}
+
+#finalSection {
+  display: none;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sun">🌞</div>
+
+<h1>Simran 💜 💕<br>Will you be my Valentine?</h1>
+
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+
+<div id="voiceSection">
+  <h2>Now say YES 3 times 😝</h2>
+  <button id="startVoice">Start 🎤</button>
+  <p id="countText"></p>
+</div>
+
+<div id="finalSection">
+  <h1>Yaaay 😝😝</h1>
+  <a href="https://wa.me/918879330067?text=yes%20obviously!%20%F0%9F%92%97%F0%9F%92%97" target="_blank">
+    <button style="background: green; color:white;">
+      Send on WhatsApp
+    </button>
+  </a>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const voiceSection = document.getElementById("voiceSection");
+const finalSection = document.getElementById("finalSection");
+const startVoice = document.getElementById("startVoice");
+const countText = document.getElementById("countText");
+
+let yesCount = 0;
+
+// Move No button
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// When YES clicked
+yesBtn.addEventListener("click", () => {
+  voiceSection.style.display = "block";
+});
+
+// Voice recognition
+startVoice.addEventListener("click", () => {
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice not supported on this device 😢");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.continuous = true;
+  recognition.lang = "en-US";
+
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase();
+
+    if (transcript.includes("yes")) {
+      yesCount++;
+      countText.innerText = "YES count: " + yesCount;
+
+      if (yesCount >= 3) {
+        recognition.stop();
+        voiceSection.style.display = "none";
+        finalSection.style.display = "block";
+      }
+    }
+  };
+
+  recognition.onerror = function() {
+    alert("Please allow microphone access 😝");
+  };
+
+});
+</script>
+
+</body>
+</html>
